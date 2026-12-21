@@ -1,8 +1,17 @@
 {
-  "rewrites": [{ "source": "/i/:code", "destination": "/invite.html" }],
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/i/:code", "destination": "/invite" }],
   "redirects": [
-    { "source": "/(.*)", "has": [{ "type": "host", "value": "truelanedesk.com" }], "destination": "https://usetruelane.com/build.html", "permanent": true },
-    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.truelanedesk.com" }], "destination": "https://usetruelane.com/build.html", "permanent": true },
+    { "source": "/build", "destination": "/desk", "permanent": true },
+    { "source": "/build.html", "destination": "/desk", "permanent": true },
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "truelanedesk.com" }], "destination": "https://usetruelane.com/desk", "permanent": true },
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.truelanedesk.com" }], "destination": "https://usetruelane.com/desk", "permanent": true },
     { "source": "/(.*)", "has": [{ "type": "host", "value": "www.usetruelane.com" }], "destination": "https://usetruelane.com/$1", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/media/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
+    { "source": "/Imagery/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
+    { "source": "/.well-known/security.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
+    { "source": "/(hero-interchange.jpg|og-image.jpg)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
   ]
 }

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrueLane Security &mdash; Tenant isolation, encryption and audit controls</title>
+  <meta name="description" content="Plain controls, built to SOC 2: each fleet walled off, credentials encrypted with AES-256-GCM, an audit log that cannot be edited, SSO and MFA, and your money never moving through TrueLane.">
+  <meta name="theme-color" content="#07090C">
+  <link rel="canonical" href="https://usetruelane.com/security">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://usetruelane.com/security">
+  <meta property="og:title" content="TrueLane Security — Tenant isolation, encryption and audit controls">
+  <meta property="og:description" content="Plain controls, built to SOC 2: each fleet walled off, credentials encrypted with AES-256-GCM, an audit log that cannot be edited, SSO and MFA, and your money never moving through TrueLane.">
+  <meta property="og:image" content="https://usetruelane.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://usetruelane.com/og-image.jpg">
+<!-- shell:head -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%2307090C'/%3E%3Cg%20fill='%23E8A020'%20transform='translate(7%207)%20scale(0.18)'%3E%3Crect%20x='0'%20y='0'%20width='100'%20height='17'/%3E%3Crect%20x='41.5'%20y='0'%20width='17'%20height='50.25'/%3E%3Crect%20x='41.5'%20y='55.75'%20width='17'%20height='44.25'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
+  <link rel="stylesheet" href="site.css">
+<!-- /shell:head -->
+  <link rel="stylesheet" href="atmos.css">
+  <script src="live.js" defer></script>
+  <script src="mobile.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- shell:header -->
+<header class="site-header">
+  <nav class="wrap nav-bar" aria-label="Main navigation">
+    <a href="index.html" class="brand" aria-label="TrueLane home">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="17" fill="#E8A020"/><rect x="41.5" y="0" width="17" height="50.25" fill="#E8A020"/><rect x="41.5" y="55.75" width="17" height="44.25" fill="#E8A020"/></svg>
+      <span class="brand-word">TRUELANE</span>
+    </a>
+    <div class="nav-links">
+      <details class="nav-dd">
+        <summary class="nav-trigger">Product</summary>
+        <div class="nav-menu">
+          <a class="nav-item" href="app.html"><strong>Driver App</strong><span>Your cost a mile beside every offer, trips, invoices and records</span></a>
+          <a class="nav-item" href="desk.html"><strong>TrueLane Desk</strong><span>Quoting, dispatch, billing, pay and leak recovery for your fleet</span></a>
+          <a class="nav-item" href="enterprise.html"><strong>Enterprise</strong><span>Many companies, many desks, one system, 50 to 2,000+ trucks</span></a>
+          <a class="nav-item" href="consulting.html"><strong>Carrier Consulting</strong><span>A Leak Read and weekly Signals beside the TMS you run</span></a>
+        </div>
+      </details>
+      <a class="nav-link" href="integrations.html">Integrations</a>
+      <a class="nav-link" href="pricing.html">Pricing</a>
+      <a class="nav-link" href="security.html" aria-current="page">Security</a>
+      <details class="nav-dd">
+        <summary class="nav-trigger">Resources</summary>
+        <div class="nav-menu">
+          <a class="nav-item" href="work.html"><strong>About TrueLane</strong><span>Who builds it and how</span></a>
+          <a class="nav-item" href="privacy.html"><strong>App privacy</strong><span>What the app keeps and where</span></a>
+          <a class="nav-item" href="terms.html"><strong>Terms of service</strong><span>The terms for the app</span></a>
+        </div>
+      </details>
+    </div>
+    <div class="nav-actions">
+      <a href="https://calendly.com/truelane" class="btn btn-primary btn-sm nav-cta" target="_blank" rel="noopener">Book a call</a>
+      <details class="nav-mobile">
+        <summary class="nav-burger">Menu</summary>
+        <div id="mobile-nav" class="mobile-drawer">
+    <div class="mobile-drawer-group">
+      <span class="mobile-drawer-label">Product</span>
+      <a href="app.html">Driver App</a>
+      <a href="desk.html">TrueLane Desk</a>
+      <a href="enterprise.html">Enterprise</a>
+      <a href="consulting.html">Carrier Consulting</a>
+    </div>
+    <div class="mobile-drawer-group">
+      <span class="mobile-drawer-label">Explore</span>
+      <a href="integrations.html">Integrations</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="work.html">About</a>
+    </div>
+    <div class="btn-row">
+      <a href="https://calendly.com/truelane" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Book a call</a>
+    </div>
+        </div>
+      </details>
+    </div>
+  </nav>
+</header>
+<!-- /shell:header -->
+
+<main id="main">
+  <section class="hero">
+    <div class="atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Security</p>
+      <h1>Plain controls. Nothing hidden.</h1>
+      <p class="lead">How TrueLane keeps each fleet's records apart, protects stored keys, logs every change and lets you leave with your data. Written for carrier IT and finance review.</p>
+      <p class="hero-meta"><span>Built to SOC 2 controls</span><span aria-hidden="true">&middot;</span><a href="#request">Trust packet under NDA</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The controls, as built.</h2>
+      </div>
+      <ul class="plain-list">
+        <li><strong>Each fleet kept apart</strong><span>Every workspace is scoped on the server, so one fleet can never read or change another&rsquo;s loads, rates, drivers or invoices. Row-level security closes direct database access.</span></li>
+        <li><strong>Keys sealed before they&rsquo;re stored</strong><span>Integration keys the Desk stores are encrypted with AES-256-GCM before they reach disk. Traffic is encrypted in transit with TLS, and data at rest is encrypted.</span></li>
+        <li><strong>A log nobody can rewrite</strong><span>Every rate change, stop edit, override, invoice, settlement and permission change is recorded with who and when, append-only, and exportable for review.</span></li>
+        <li><strong>Sign-on and roles</strong><span>Roles scoped by terminal and region limit who sees pay, break-even costs and customer rates. Enterprise desks sign on through Okta, Microsoft Entra ID, Google or Ping, with enforced MFA.</span></li>
+        <li><strong>Closed periods and second approvals</strong><span>Close a month and its loads, invoices and pay lock; adjustments post to the open period. Write-offs, credits and overrides above your limits need a second person.</span></li>
+        <li><strong>Backups, a test copy, and your way out</strong><span>Automated backups with restore drills, a separate sandbox for testing and training, and a full export of every record whenever you ask, even after you cancel. Your fleet owns its data.</span></li>
+        <li><strong>AI training is your call</strong><span>On every plan, your documents train nothing unless you opt in, and you can switch it back off in Settings at any time. Training keeps page layout only: no amounts, names, addresses or phone numbers.</span></li>
+        <li><strong>AI agents on a short leash</strong><span>An outside agent gets its own key with only the access you grant. It can propose, never override a rule or touch invoices, settlements or pay. Everything it does is logged under its name, and one switch turns it off.</span></li>
+        <li><strong>Bank details need two people</strong><span>Changing a customer&rsquo;s remit-to, a factoring payout or a driver&rsquo;s pay account needs a second person to approve it, so one forged email can&rsquo;t redirect a payment.</span></li>
+        <li><strong>Usage with a ceiling</strong><span>Typing a quote never costs extra. Metered reading warns at 80% and stops at the monthly cap your admin sets, and your own vendor keys carry no TrueLane markup.</span></li>
+        <li id="report"><strong>Report a security problem</strong><span>Email <a class="link" href="mailto:c.mcdaniel.tx@outlook.com?subject=Security">c.mcdaniel.tx@outlook.com</a> with &ldquo;Security&rdquo; in the subject. It reaches the founder directly. Test only against your own fleet&rsquo;s data.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="pledge">
+        <p class="eyebrow">Your money</p>
+        <p class="big">Freight payments and driver funds move between carrier, customer and your bank. Never through TrueLane.</p>
+        <p class="muted" style="max-width:56ch">TrueLane records loads, invoices, settlements and cash received, and connects to the accounting, payroll or factoring you already use. It never holds or moves the money.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="subprocessors">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What TrueLane runs on.</h2>
+        <p class="lead">The same list as the <a class="link" href="privacy.html">app privacy policy</a>, so a security review and a privacy review match line for line.</p>
+      </div>
+      <div class="table-wrap" style="max-width:1000px;margin:0 auto">
+        <table class="data-table">
+          <thead>
+            <tr><th>Provider</th><th>What it does</th><th>What it handles</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vercel</td><td>Web hosting</td><td>Requests and the site&rsquo;s files</td></tr>
+            <tr><td>Supabase</td><td>Database and file storage</td><td>Workspace records, PODs and rate documents</td></tr>
+            <tr><td>Clerk</td><td>Sign-in and sessions</td><td>Identity, email, MFA and single sign-on</td></tr>
+            <tr><td>Anthropic</td><td>The AI service that reads rate cons and dispatch documents</td><td>Uploaded document text and images; a person checks before anything saves</td></tr>
+            <tr><td>Mapbox</td><td>Addresses and road miles</td><td>Stop addresses and route points</td></tr>
+            <tr><td>Resend</td><td>Email</td><td>Alerts, invoices and account emails</td></tr>
+            <tr><td>Stripe</td><td>Subscription billing</td><td>Checkout and billing portal details; never freight funds</td></tr>
+            <tr><td>RevenueCat</td><td>App subscription status</td><td>App Store receipts for anonymous app IDs</td></tr>
+            <tr><td>PostHog</td><td>Product usage</td><td>Which features get used</td></tr>
+            <tr><td>Sentry</td><td>Errors</td><td>Crash and error reports</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="request">
+    <div class="atmos" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+    <div class="wrap hero-inner">
+      <h2>Built to SOC 2 controls.</h2>
+      <p class="lead">There is no independent SOC 2 report yet; once there is, it is shared under NDA the same way. The trust packet covers architecture, data flow, how fleets are kept apart, key handling and backups, and is shared under NDA during IT review.</p>
+      <div class="btn-row centered">
+        <a href="mailto:c.mcdaniel.tx@outlook.com?subject=TrueLane%20trust%20packet" class="btn btn-primary">Request the trust packet</a>
+        <a href="https://calendly.com/truelane" class="btn btn-secondary" target="_blank" rel="noopener">Book an IT review call</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- shell:footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="min-height:auto">
+          <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="100" height="17" fill="#E8A020"/><rect x="41.5" y="0" width="17" height="50.25" fill="#E8A020"/><rect x="41.5" y="55.75" width="17" height="44.25" fill="#E8A020"/></svg>
+          <span class="brand-word">TRUELANE</span>
+        </a>
+        <p class="fine">Break-even costing, dispatch, billing and leakage recovery for owner-operators and fleets.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="app.html">Driver App</a></li>
+          <li><a href="desk.html">TrueLane Desk</a></li>
+          <li><a href="enterprise.html">Enterprise</a></li>
+          <li><a href="consulting.html">Carrier Consulting</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="integrations.html">Integrations</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="work.html">About TrueLane</a></li>
+          <li><a href="merch.html">Merch</a></li>
+          <li><a href="app.html#check">Quick margin check</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:c.mcdaniel.tx@outlook.com">c.mcdaniel.tx@outlook.com</a></li>
+          <li><a href="https://calendly.com/truelane" target="_blank" rel="noopener">Book a 30-min call</a></li>
+          <li><a href="https://www.linkedin.com/in/build-with-chris" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="tel:+14302330613">(430) 233-0613</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 TrueLane &middot; Superior One Logistics Corp.</span>
+      <span><a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="consulting-privacy.html">Consulting privacy</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /shell:footer -->
+</body>
+</html>

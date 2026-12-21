@@ -1,5 +1,5 @@
 /* The desk video, in a desktop monitor: a clip sits on a monitor in the page and grows out of it into a large monitor (truelane-site/dscreen.js).
-   The same idea as the phones on the app page (vslot.css), for landscape footage. Used by build.html. Same-origin only: no fonts, images or scripts from anywhere else. */
+   The same idea as the phones on the app page (vslot.css), for landscape footage. Used by desk.html. Same-origin only: no fonts, images or scripts from anywhere else. */
 
 /* ---- the monitor in the page ---- */
 .dslot{max-width:1000px;margin:0 auto;}

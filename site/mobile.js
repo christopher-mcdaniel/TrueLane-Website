@@ -1,6 +1,6 @@
-/* Phone helpers (mobile.css). Same-origin, no libraries, nothing is sent anywhere except what a visitor submits themselves.
+/* Phone helpers (the phone rules live in site.css). Same-origin, no libraries, nothing is sent anywhere except what a visitor submits themselves.
    1. Fold toggles: every .m-fold block gets a button in front of it. On a phone the block stays hidden until the button is tapped;
-      above 640px the buttons are hidden by mobile.css and the blocks are always shown. Without this script nothing is hidden (the html.js class that hides them is set below).
+      above 640px the buttons are hidden by site.css and the blocks are always shown. Without this script nothing is hidden (the html.js class that hides them is set below).
    2. "Send this page to my computer": the phone's share sheet, or an email with the page's address when there is none.
    3. The app page's invite form in the hero: posts the same fields as the form at the bottom of the page. */
 (function () {
@@ -76,11 +76,11 @@
             form.reset();
             show('Got it. You’re on the list. We’ll send a TestFlight invite shortly.', 'ok');
           } else {
-            show('That didn’t send. Email hello@usetruelane.com and we’ll add you.', 'err');
+            show('That didn’t send. Email c.mcdaniel.tx@outlook.com and we’ll add you.', 'err');
           }
         })
         .catch(function () {
-          show('Network hiccup. Email hello@usetruelane.com and we’ll add you.', 'err');
+          show('Network hiccup. Email c.mcdaniel.tx@outlook.com and we’ll add you.', 'err');
         })
         .then(function () {
           btn.disabled = false;

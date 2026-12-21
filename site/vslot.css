@@ -1,9 +1,9 @@
-/* Video slots, expanded: a clip grows out of its slot into a large phone (truelane-site/vslot.js). Shared by index.html and build.html.
+/* Video slots, expanded: a clip grows out of its slot into a large phone (truelane-site/vslot.js). Shared by index.html and desk.html.
    styles.css is frozen by a test, so this lives in its own file. Same-origin only: no fonts, images or scripts from anywhere else. */
 
 /* ---- the button that fills a slot ---- */
 .vslot-open{position:absolute;inset:0;z-index:2;display:block;margin:0;padding:0;border:0;background:transparent;cursor:pointer;color:var(--color-accent);-webkit-tap-highlight-color:transparent;}
-.vslot-open svg{position:absolute;right:8px;bottom:8px;width:34px;height:34px;padding:8px;box-sizing:border-box;border-radius:999px;background:rgba(10,12,15,.74);border:1px solid color-mix(in srgb,var(--color-accent) 55%,transparent);transition:transform .18s ease,background .18s ease;}
+.vslot-open svg{position:absolute;right:8px;top:8px;width:34px;height:34px;padding:8px;box-sizing:border-box;border-radius:999px;background:rgba(10,12,15,.74);border:1px solid color-mix(in srgb,var(--color-accent) 55%,transparent);transition:transform .18s ease,background .18s ease;}
 .vslot-open:hover svg{background:rgba(10,12,15,.9);transform:scale(1.07);}
 .vslot-open:focus-visible{outline:2px solid var(--color-accent);outline-offset:-4px;}
 .vslot.empty .vslot-open{display:none;}

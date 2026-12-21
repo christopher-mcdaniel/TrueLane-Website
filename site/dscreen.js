@@ -128,7 +128,7 @@
       : null;
   slots.forEach(function (s) {
     // on a phone the page's clip stays on its poster until it is tapped: it is 8 MB
-    if (io && !isPhone()) io.observe(s);
+    if (io && !isPhone() && !s.hasAttribute('data-noauto')) io.observe(s); // a tour pill never plays in the page
   });
 
   // ---- the controls (page elements, so Esc and Tab always reach the page)

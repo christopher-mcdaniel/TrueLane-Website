@@ -1,0 +1,51 @@
+/* Written by dispatch-desk/apps/web/scripts/site-signal-cards.ts. Change the card there, not here. */
+/* A Signal's card (row 15, 4.2): components/desk/signal-card.tsx. Its own colours, so it reads the same on the desk, on paper and on the website (scripts/site-signal-cards.ts copies this file there,
+   without the layer). The gold is the leak everywhere on it: the figure, this week's bar, the part that leaked. Nothing else is gold. No coloured strip down an edge. */
+.sgc{--sgc-bg:#161b24;--sgc-sunk:#0f141b;--sgc-line:#303846;--sgc-ink:#e8edf2;--sgc-mid:#aab6c2;--sgc-dim:#95a1ae;--sgc-gold:#e8a020;--sgc-kept:#3a4555;--sgc-r:14px;
+  --sgc-head:var(--font-barlow-condensed,"Barlow Condensed"),"Arial Narrow",sans-serif;--sgc-text:var(--font-barlow,"Barlow"),system-ui,"Segoe UI",sans-serif;
+  display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--sgc-bg);color:var(--sgc-ink);border:1px solid var(--sgc-line);border-radius:var(--sgc-r);font:400 14px/1.5 var(--sgc-text);font-variant-numeric:tabular-nums;text-align:left}
+.sgc p,.sgc h3,.sgc ol,.sgc dl,.sgc dd{margin:0;padding:0}
+.sgc-top{display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--sgc-sunk);border-bottom:1px solid var(--sgc-line);font:600 13px/18px var(--sgc-head);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.sgc-kind{padding:1px 8px;border:1px solid var(--sgc-line);border-radius:999px;color:var(--sgc-mid);font-size:12px;line-height:16px}
+.sgc-dates{margin-left:auto;color:var(--sgc-dim);font-weight:400;letter-spacing:.04em}
+.sgc-body{padding:20px 20px 16px;flex:1}
+.sgc-lead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;min-height:76px}
+.sgc-hero{font:600 58px/54px var(--sgc-head);letter-spacing:-.015em;color:var(--sgc-gold);white-space:nowrap}
+.sgc-hero small{font-size:20px;font-weight:400;letter-spacing:0;color:var(--sgc-mid)}
+.sgc .sgc-exact{margin-top:6px;font-size:13px;line-height:18px;color:var(--sgc-dim)}
+/* Four weeks, the last one lit: is it getting worse? */
+.sgc-weeks{display:flex;align-items:flex-end;gap:10px;list-style:none}
+.sgc-weeks li{display:flex;flex-direction:column;align-items:center;min-width:34px}
+.sgc-weeks i{display:block;width:18px;border-radius:3px 3px 0 0;background:var(--sgc-kept)}
+.sgc-weeks li[data-now] i{background:var(--sgc-gold)}
+.sgc-wk-n,.sgc-wk-d{font-size:11px;line-height:14px;color:var(--sgc-dim);white-space:nowrap}
+.sgc-wk-n{margin-bottom:3px;color:var(--sgc-mid)}
+.sgc-weeks li[data-now] .sgc-wk-n{color:var(--sgc-ink);font-weight:600}
+.sgc-wk-d{margin-top:4px;border-top:1px solid var(--sgc-line);padding-top:2px;min-width:100%;text-align:center}
+.sgc .sgc-title{margin-top:18px;font:600 22px/26px var(--sgc-head);letter-spacing:.01em;text-transform:uppercase;color:var(--sgc-ink)}
+.sgc .sgc-line{margin-top:4px;font-size:15px;line-height:22px;color:var(--sgc-ink)}
+.sgc-bar{display:flex;gap:2px;height:14px;margin-top:16px}
+.sgc-bar i{display:block;height:100%;min-width:3px}
+.sgc-kept{background:var(--sgc-kept);border-radius:3px 0 0 3px}
+.sgc-leaked{background:var(--sgc-gold);border-radius:0 3px 3px 0}
+.sgc .sgc-ends{display:flex;justify-content:space-between;gap:12px;margin-top:5px;font:400 13px/18px var(--sgc-head);letter-spacing:.05em;text-transform:uppercase;color:var(--sgc-dim)}
+.sgc-ends b{font-weight:600;color:var(--sgc-ink)}
+.sgc-facts{border-top:1px solid var(--sgc-line)}
+.sgc-facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:9px 20px}
+.sgc-facts>div+div{border-top:1px solid var(--sgc-line)}
+.sgc-facts dt{font:600 12px/20px var(--sgc-head);letter-spacing:.08em;text-transform:uppercase;color:var(--sgc-dim)}
+.sgc-facts dd{display:flex;flex-wrap:wrap;column-gap:14px;font-size:13px;line-height:20px;color:var(--sgc-mid)}
+.sgc-facts dd b{font-weight:600;color:var(--sgc-ink)}
+.sgc-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:10px 20px 12px;border-top:1px solid var(--sgc-line);background:var(--sgc-sunk)}
+.sgc .sgc-foot p{font-size:12px;line-height:17px;color:var(--sgc-dim);max-width:62ch}
+@media (max-width:520px){
+  .sgc-top{flex-wrap:wrap;padding:10px 16px}
+  .sgc-body,.sgc-facts>div,.sgc-foot{padding-left:16px;padding-right:16px}
+  .sgc-lead{flex-direction:column;align-items:flex-start;gap:16px}
+  .sgc-hero{font-size:50px;line-height:48px}
+  .sgc-facts>div{grid-template-columns:56px minmax(0,1fr)}
+  .sgc-foot{flex-direction:column}
+}
+@media print{
+  .sgc{--sgc-bg:#fff;--sgc-sunk:#fff;--sgc-line:#b9bfc7;--sgc-ink:#14181e;--sgc-mid:#333b45;--sgc-dim:#4c5663;--sgc-gold:#8a5e0f;--sgc-kept:#cfd5dc;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
