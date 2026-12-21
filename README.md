@@ -7,7 +7,7 @@
 **A fast, hand-built marketing site: three audiences, one design system, no framework.**
 The live site for TrueLane, built and written by one person, and a working example of the sites I build for other businesses.
 
-[Live site](https://truelane-three.vercel.app) · [Pages](#the-pages) · [How it is built](#how-it-is-built) · [Websites as a service](#want-a-site-like-this)
+[Live site]([[https://truelane-three.vercel.app](https://usetruelane.com/) · [Pages](#the-pages) · [How it is built](#how-it-is-built) · [Websites as a service](#want-a-site-like-this)
 
 ![Home page](assets/home-desktop.jpg)
 
